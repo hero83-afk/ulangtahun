@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selamat Ulang Tahun, Bapak Pangidoan Adventus Ambarita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1b2a4a;--paper:#f7f8fc;--ink:#1d2433;--muted:#5b6478;
+  --stamp:#d6336c;--gold:#f2b134;--line:#d9deea;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Instrument Sans","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--navy)}
+body{
+  font-family:var(--body);color:var(--ink);line-height:1.6;min-height:100vh;
+  padding:40px 16px 64px;overflow-x:hidden;
+  background:
+    radial-gradient(circle at 15% 10%,rgba(242,177,52,.2),transparent 40%),
+    radial-gradient(circle at 90% 80%,rgba(214,51,108,.22),transparent 45%),
+    var(--navy);
+  background-size:140% 140%,140% 140%,auto;
+  animation:aurora 12s ease-in-out infinite alternate;
+}
+@keyframes aurora{to{background-position:30% 20%,60% 70%,0 0}}
+
+/* ===== Latar: bintang + balon ===== */
+.stars{position:fixed;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(2px 2px at 8% 20%,#fff,transparent),radial-gradient(2px 2px at 24% 70%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 42% 12%,#fff,transparent),radial-gradient(2px 2px at 63% 40%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 78% 15%,#fff,transparent),radial-gradient(2px 2px at 92% 62%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 55% 88%,#fff,transparent);
+  animation:twinkle 2.6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.25}to{opacity:.9}}
+
+.balloons{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.balloons i{
+  position:absolute;bottom:-100px;left:var(--l);width:44px;height:56px;background:var(--c);opacity:.85;
+  border-radius:50% 50% 50% 50%/58% 58% 42% 42%;
+  animation:rise var(--s) var(--d) linear infinite;
+}
+.balloons i::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:54px;background:rgba(255,255,255,.45)}
+@keyframes rise{
+  0%{transform:translate(0,0)}25%{transform:translate(20px,-30vh)}
+  50%{transform:translate(-16px,-60vh)}75%{transform:translate(20px,-92vh)}
+  100%{transform:translate(0,-130vh)}
+}
+
+/* ===== Loader pembuka ===== */
+.loader{
+  position:fixed;inset:0;z-index:50;display:grid;place-content:center;gap:14px;text-align:center;
+  background:var(--navy);color:#fff;font-family:var(--head);
+  animation:loaderOut .6s 1.9s forwards;
+}
+.loader p{font-size:1.1rem;font-weight:500;padding:0 20px}
+.bar{width:min(280px,70vw);height:8px;margin:0 auto;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--stamp));animation:load 1.7s ease-in-out forwards}
+@keyframes load{to{width:100%}}
+@keyframes loaderOut{to{opacity:0;visibility:hidden}}
+
+/* ===== Lembar KHS ===== */
+.sheet{
+  position:relative;max-width:680px;margin:0 auto;background:var(--paper);
+  border-radius:6px;padding:48px 40px 40px;box-shadow:0 30px 60px rgba(0,0,0,.4);
+  animation:drop 1.5s 2s both,shake .5s 5.5s;
+}
+.sheet::before,.sheet::after{
+  content:"";position:absolute;top:0;bottom:0;width:14px;
+  background:radial-gradient(circle,var(--navy) 4px,transparent 5px) center top/14px 28px repeat-y;
+}
+.sheet::before{left:6px}.sheet::after{right:6px}
+@keyframes drop{
+  0%{opacity:0;transform:translateY(-110vh) rotate(-9deg)}
+  50%{opacity:1;transform:translateY(0) rotate(4deg)}
+  70%{transform:translateY(-14px) rotate(-2deg)}
+  85%{transform:translateY(0) rotate(1deg)}
+  100%{opacity:1;transform:none}
+}
+@keyframes shake{
+  20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-3px)}
+  60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}
+}
+
+.inst{font-size:.9rem;color:var(--muted);text-align:center}
+h1{font-family:var(--head);font-weight:800;text-align:center;font-size:clamp(1.7rem,5.5vw,2.5rem);line-height:1.15;margin:6px 0 4px}
+.w{display:inline-block;white-space:nowrap}
+.w span{display:inline-block;animation:wave 2.2s calc(var(--i,0)*.09s + 3.4s) ease-in-out infinite}
+.w span:nth-child(2){--i:1}.w span:nth-child(3){--i:2}.w span:nth-child(4){--i:3}
+.w span:nth-child(5){--i:4}.w span:nth-child(6){--i:5}.w span:nth-child(7){--i:6}
+@keyframes wave{0%,40%,100%{transform:translateY(0)}20%{transform:translateY(-8px);color:var(--stamp)}}
+.sub{text-align:center;color:var(--muted);margin-bottom:18px}
+
+/* pita berjalan */
+.ribbon{margin:0 -40px 22px;background:var(--stamp);color:#fff;overflow:hidden;transform:rotate(-1.2deg);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.ribbon div{display:flex;width:max-content;white-space:nowrap;font-family:var(--head);font-weight:500;padding:7px 0;animation:marquee 16s linear infinite}
+.ribbon span{padding-right:2ch}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+.who{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:8px;font-size:.95rem}
+.who dt{color:var(--muted)}.who dd{font-weight:600}
+
+/* ===== Tabel nilai ===== */
+table{width:100%;border-collapse:collapse;margin-bottom:8px}
+th{font-family:var(--head);font-weight:500;font-size:.85rem;text-align:left;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--ink)}
+td{padding:14px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+td small{display:block;color:var(--muted);font-size:.85rem}
+th:last-child,td:last-child{text-align:right;width:70px}
+tbody tr{animation:rowIn .6s calc(3.2s + var(--r)*.4s) both}
+@keyframes rowIn{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.grade{font-family:var(--head);font-weight:800;font-size:1.5rem;color:var(--stamp)}
+.grade span{display:inline-block;animation:gradePop .6s calc(3.5s + var(--r)*.4s) cubic-bezier(.2,1.8,.4,1) both}
+tbody tr:hover .grade span{animation:spin .6s}
+@keyframes gradePop{from{opacity:0;transform:scale(0) rotate(-120deg)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg) scale(1.3)}}
+
+/* ===== Total + stempel ===== */
+.total{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0 8px}
+.total p{max-width:30ch;font-size:.95rem;color:var(--muted);animation:fade 1s 5.4s both}
+.stamp{
+  position:relative;flex:none;width:132px;height:132px;border:4px double var(--stamp);border-radius:50%;
+  color:var(--stamp);display:grid;place-content:center;text-align:center;
+  font-family:var(--head);font-weight:800;line-height:1;transform:rotate(-12deg);
+  animation:slam .5s 5.5s cubic-bezier(.5,0,.8,.6) both;
+}
+.stamp b{font-size:3.4rem;display:block}
+.stamp span{font-size:.7rem;font-weight:500;margin-top:4px}
+.stamp::after{content:"";position:absolute;inset:-4px;border:3px solid var(--stamp);border-radius:50%;animation:ripple .9s 5.95s ease-out both}
+@keyframes slam{
+  0%{opacity:0;transform:rotate(-12deg) scale(3.4)}
+  70%{opacity:1;transform:rotate(-12deg) scale(.88)}
+  100%{opacity:1;transform:rotate(-12deg) scale(1)}
+}
+@keyframes ripple{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ===== Kue + lilin ===== */
+.cake-zone{position:relative;margin-top:36px;text-align:center;border-top:2px solid var(--ink);padding-top:28px;animation:fade .8s 6.1s both}
+.cake-zone h2{font-family:var(--head);font-weight:800;font-size:1.3rem}
+.cake-zone .ask{color:var(--muted);margin-bottom:14px}
+#blow{position:absolute;opacity:0;pointer-events:none}
+.cake{position:relative;display:inline-block;cursor:pointer;padding:8px 20px;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+#blow:focus-visible ~ main .cake{outline:3px solid var(--stamp);outline-offset:4px;border-radius:8px}
+.cake i{display:block;margin:0 auto}
+.flame{width:16px;height:26px;background:radial-gradient(ellipse at 50% 70%,#fff3b0 10%,var(--gold) 55%,#f26a1b);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;transform-origin:50% 100%;animation:flicker .45s infinite alternate;box-shadow:0 0 22px 6px rgba(242,177,52,.55)}
+.wick{width:3px;height:14px;background:var(--ink)}
+.layer1{width:150px;height:46px;background:var(--stamp);border-radius:10px 10px 0 0}
+.layer2{width:210px;height:56px;background:#f58bb0;border-radius:0 0 12px 12px;position:relative}
+.layer2::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:radial-gradient(circle at 10px 0,#fff 9px,transparent 10px) 0 0/20px 14px repeat-x}
+.plate{width:250px;height:10px;background:var(--line);border-radius:50%;margin-top:4px!important}
+@keyframes flicker{to{transform:scale(1.12,.9) rotate(4deg)}}
+.smoke{position:absolute;left:50%;top:18px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:rgba(120,130,150,.6);filter:blur(4px);opacity:0}
+
+.tip{margin-top:8px;font-size:.9rem;color:var(--muted);animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:scale(1.07);color:var(--stamp)}}
+
+#blow:checked ~ main .cake{animation:none}
+#blow:checked ~ main .flame{animation:none;opacity:0;transition:opacity .2s}
+#blow:checked ~ main .wick{background:var(--muted)}
+#blow:checked ~ main .smoke{animation:smoke 1.8s ease-out}
+#blow:checked ~ main .tip{display:none}
+@keyframes smoke{0%{opacity:.8;transform:translateY(0) scale(.4)}100%{opacity:0;transform:translateY(-90px) scale(2.6)}}
+
+/* ledakan percikan dari kue */
+.burst span{position:absolute;left:50%;top:24px;width:10px;height:10px;border-radius:50%;background:var(--c,var(--gold));opacity:0;pointer-events:none}
+.burst span:nth-child(3n){--c:var(--stamp)}
+.burst span:nth-child(3n+1){--c:#6ec6ff;width:7px;height:7px}
+#blow:checked ~ main .burst span{animation:burst 1.1s ease-out forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+
+/* pesan */
+.msg,.again{display:none}
+.msg{margin-top:20px;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--stamp);border-radius:4px;padding:22px 22px 18px}
+#blow:checked ~ main .msg{display:block}
+#blow:checked ~ main .msg > *{animation:lift .7s both}
+#blow:checked ~ main .msg h3{animation-delay:.5s}
+#blow:checked ~ main .msg p:nth-of-type(1){animation-delay:.9s}
+#blow:checked ~ main .msg p:nth-of-type(2){animation-delay:1.3s}
+#blow:checked ~ main .msg .again{display:inline-block;animation-delay:1.8s}
+@keyframes lift{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.msg h3{font-family:var(--head);font-weight:800;font-size:1.35rem;line-height:1.2;margin-bottom:10px}
+.msg p+p{margin-top:10px}
+.sign{font-weight:600}
+.again{margin-top:14px;font-size:.88rem;color:var(--stamp);cursor:pointer;text-decoration:underline}
+
+/* konfeti jatuh */
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}
+.confetti span{position:absolute;top:-20px;left:calc(var(--i)*3.6%);width:9px;height:16px;background:var(--gold);opacity:0}
+.confetti span:nth-child(3n){background:var(--stamp);--t:3.6s}
+.confetti span:nth-child(3n+1){background:#6ec6ff;--t:2.8s;width:7px}
+.confetti span:nth-child(4n){--d:.3s;border-radius:50%;height:9px}
+.confetti span:nth-child(5n){--d:.6s}.confetti span:nth-child(7n){--d:.9s}
+#blow:checked ~ .confetti:not(.intro) span{animation:fall var(--t,3.2s) var(--d,0s) ease-in forwards}
+@keyframes fall{0%{opacity:1;transform:translate(0,0) rotate(0)}50%{transform:translate(24px,52vh) rotate(380deg)}100%{opacity:1;transform:translate(-18px,108vh) rotate(760deg)}}
+
+
+
+/* ===== Tambahan meriah ===== */
+.beams{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.beams i{position:absolute;top:-10px;width:230px;height:125vh;transform-origin:50% 0;background:linear-gradient(rgba(255,255,255,.22),transparent 75%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);animation:sway 6s ease-in-out infinite alternate}
+.beams i:nth-child(1){left:6%;--a:-24deg;--b:16deg}
+.beams i:nth-child(2){left:48%;--a:22deg;--b:-20deg;animation-delay:-2s;background:linear-gradient(rgba(242,177,52,.3),transparent 75%)}
+.beams i:nth-child(3){left:84%;--a:-16deg;--b:26deg;animation-delay:-4s;background:linear-gradient(rgba(214,51,108,.3),transparent 75%)}
+@keyframes sway{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+
+.fw{position:fixed;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;pointer-events:none;opacity:0;filter:hue-rotate(var(--h,0deg));animation:fw 2.8s var(--d) ease-out infinite}
+@keyframes fw{0%{opacity:1;box-shadow:0 0 #ffd23f,0 0 #ff4d8d,0 0 #6ec6ff,0 0 #ffd23f,0 0 #ff4d8d,0 0 #6ec6ff,0 0 #ffd23f,0 0 #ff4d8d,0 0 #6ec6ff,0 0 #ffd23f,0 0 #ff4d8d,0 0 #6ec6ff}70%{opacity:1}100%{opacity:0;box-shadow:78px 0px #ffd23f,68px 39px #ff4d8d,39px 68px #6ec6ff,0px 78px #ffd23f,-39px 68px #ff4d8d,-68px 39px #6ec6ff,-78px 0px #ffd23f,-68px -39px #ff4d8d,-39px -68px #6ec6ff,0px -78px #ffd23f,39px -68px #ff4d8d,68px -39px #6ec6ff}}
+
+.balloons.rush i{animation:none;opacity:0}
+#blow:checked ~ .balloons.rush i{opacity:.92;animation:rise var(--s) var(--d) linear forwards}
+
+.shine{position:absolute;inset:0;overflow:hidden;border-radius:6px;pointer-events:none}
+.shine::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-14deg);animation:shine 4.5s 6.6s ease-in-out infinite}
+@keyframes shine{to{left:130%}}
+.stamp{animation:slam .5s 5.5s cubic-bezier(.5,0,.8,.6) both,glow 2.2s 6.3s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 12px rgba(214,51,108,.75))}}
+
+.confetti span:nth-child(6n){width:5px;height:34px}
+.confetti span:nth-child(8n){width:12px;height:12px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.confetti.intro span{animation:fall var(--t,3.2s) calc(5.7s + var(--d,0s)) ease-in forwards}
+
+.hb{position:fixed;inset:0;z-index:45;display:grid;place-content:center;text-align:center;pointer-events:none;opacity:0;
+  font-family:var(--head);font-weight:800;font-size:clamp(2.6rem,12vw,7rem);line-height:1;color:#fff;
+  text-shadow:0 6px 0 var(--stamp),0 0 44px rgba(242,177,52,.85)}
+.hb small{display:block;font-size:.3em;font-weight:500;margin-top:.5em;color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.5)}
+#blow:checked ~ .hb{animation:hb 3.2s .25s both}
+@keyframes hb{0%{opacity:0;transform:scale(.2) rotate(-14deg)}14%{opacity:1;transform:scale(1.18) rotate(3deg)}24%{transform:scale(1) rotate(0)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+
+.pop span{position:fixed;bottom:-14px;left:var(--s);font-size:2rem;opacity:0;pointer-events:none;z-index:42}
+#blow:checked ~ .pop span{animation:shoot 2.6s var(--d) cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes shoot{0%{opacity:1;transform:translate(0,0) rotate(0)}55%{opacity:1;transform:translate(var(--x),var(--y)) rotate(200deg)}100%{opacity:0;transform:translate(calc(var(--x)*1.3),calc(var(--y) + 40vh)) rotate(440deg)}}
+
+@media (max-width:520px){
+  .sheet{padding:36px 26px 30px}
+  .ribbon{margin:0 -26px 22px}
+  .total{flex-direction:column-reverse;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+}
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="blow" aria-label="Tiup lilin">
+
+<div class="stars" aria-hidden="true"></div>
+<div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
+<i class="fw" style="--x:14%;--y:22%;--d:2.8s;--h:0deg"></i><i class="fw" style="--x:80%;--y:18%;--d:3.6s;--h:120deg"></i><i class="fw" style="--x:50%;--y:12%;--d:4.6s;--h:240deg"></i><i class="fw" style="--x:26%;--y:52%;--d:6.2s;--h:60deg"></i><i class="fw" style="--x:88%;--y:50%;--d:5.4s;--h:300deg"></i><i class="fw" style="--x:62%;--y:38%;--d:7.4s;--h:180deg"></i>
+<div class="hb" aria-hidden="true">Happy Birthday!<small>Selamat ulang tahun, Pak Pangidoan</small></div>
+<div class="pop" aria-hidden="true"><span style="--s:2%;--x:18vw;--y:-48vh;--d:0.0s">🎉</span><span style="--s:93%;--x:-18vw;--y:-58vh;--d:0.05s">🎉</span><span style="--s:2%;--x:25vw;--y:-58vh;--d:0.1s">🎊</span><span style="--s:93%;--x:-25vw;--y:-68vh;--d:0.15s">🎊</span><span style="--s:2%;--x:32vw;--y:-68vh;--d:0.2s">🎈</span><span style="--s:93%;--x:-32vw;--y:-48vh;--d:0.25s">🎈</span><span style="--s:2%;--x:39vw;--y:-48vh;--d:0.3s">🎂</span><span style="--s:93%;--x:-39vw;--y:-58vh;--d:0.35s">🎂</span><span style="--s:2%;--x:46vw;--y:-58vh;--d:0.4s">✨</span><span style="--s:93%;--x:-46vw;--y:-68vh;--d:0.45s">✨</span><span style="--s:2%;--x:53vw;--y:-68vh;--d:0.5s">🎁</span><span style="--s:93%;--x:-53vw;--y:-48vh;--d:0.55s">🎁</span></div>
+<div class="balloons" aria-hidden="true">
+  <i style="--l:6%;--c:#f2b134;--s:14s;--d:0s"></i>
+  <i style="--l:20%;--c:#d6336c;--s:17s;--d:4s"></i>
+  <i style="--l:36%;--c:#6ec6ff;--s:15s;--d:8s"></i>
+  <i style="--l:58%;--c:#f58bb0;--s:18s;--d:2s"></i>
+  <i style="--l:74%;--c:#f2b134;--s:13s;--d:6s"></i>
+  <i style="--l:88%;--c:#6ec6ff;--s:16s;--d:10s"></i>
+</div>
+
+<div class="balloons rush" aria-hidden="true"><i style="--l:4%;--c:#d6336c;--s:6s;--d:0s"></i><i style="--l:15%;--c:#f2b134;--s:7s;--d:0.2s"></i><i style="--l:27%;--c:#6ec6ff;--s:6.5s;--d:0.5s"></i><i style="--l:40%;--c:#f58bb0;--s:7s;--d:0.1s"></i><i style="--l:54%;--c:#f2b134;--s:6s;--d:0.7s"></i><i style="--l:66%;--c:#d6336c;--s:7.5s;--d:0.3s"></i><i style="--l:78%;--c:#6ec6ff;--s:6.5s;--d:0.9s"></i><i style="--l:92%;--c:#f58bb0;--s:7s;--d:0.4s"></i></div>
+<div class="loader" aria-hidden="true">
+  <p>Mencetak KHS untuk Bapak Pangidoan…</p>
+  <div class="bar"><i></i></div>
+</div>
+
+<main class="sheet">
+  <div class="shine" aria-hidden="true"></div>
+  <p class="inst">Kartu Hasil Studi Spesial</p>
+  <h1>
+    <span class="w"><span>S</span><span>e</span><span>l</span><span>a</span><span>m</span><span>a</span><span>t</span></span>
+    <span class="w"><span>U</span><span>l</span><span>a</span><span>n</span><span>g</span></span>
+    <span class="w"><span>T</span><span>a</span><span>h</span><span>u</span><span>n</span><span>!</span></span>
+  </h1>
+  <p class="sub">Dari mahasiswa yang selalu Bapak bimbing</p>
+
+  <div class="ribbon" aria-hidden="true">
+    <div>
+      <span>Selamat ulang tahun, Bapak ✦ Happy birthday ✦ Horas, Pak ✦ Sehat selalu ✦</span>
+      <span>Selamat ulang tahun, Bapak ✦ Happy birthday ✦ Horas, Pak ✦ Sehat selalu ✦</span>
+    </div>
+  </div>
+
+  <dl class="who">
+    <dt>Nama</dt><dd>Pangidoan Adventus Ambarita, S.Kom., M.A.P</dd>
+    <dt>Status</dt><dd>Dosen, bertambah usia hari ini</dd>
+    <dt>Penilai</dt><dd>Alex Coland Pardede</dd>
+  </dl>
+
+  <table>
+    <thead><tr><th>Mata kuliah kehidupan</th><th>Nilai</th></tr></thead>
+    <tbody>
+      <tr style="--r:0"><td>Kesabaran Menghadapi Mahasiswa<small>Menjelaskan berulang kali tanpa lelah</small></td><td class="grade"><span>A</span></td></tr>
+      <tr style="--r:1"><td>Ilmu yang Dibagikan<small>Dari materi kuliah sampai nasihat di luar kelas</small></td><td class="grade"><span>A</span></td></tr>
+      <tr style="--r:2"><td>Keteladanan<small>Contoh nyata bagi kami yang sedang belajar</small></td><td class="grade"><span>A</span></td></tr>
+      <tr style="--r:3"><td>Toleransi atas Tugas yang Terlambat<small>Kami sangat menghargainya</small></td><td class="grade"><span>A+</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="total">
+    <p>Seluruh penilaian ini bersifat final, tidak dapat diganggu gugat, dan tanpa remedial.</p>
+    <div class="stamp" aria-label="Nilai akhir A plus"><b>A+</b><span>Dosen terbaik</span></div>
+  </div>
+
+  <section class="cake-zone">
+    <h2>Saatnya tiup lilin, Pak</h2>
+    <p class="ask">Buat permohonan dulu, lalu klik kuenya.</p>
+    <label class="cake" for="blow">
+      <b class="smoke"></b>
+      <i class="flame"></i><i class="wick"></i><i class="layer1"></i><i class="layer2"></i><i class="plate"></i>
+      <span class="burst" aria-hidden="true">
+        <span style="--x:-120px;--y:-110px"></span><span style="--x:-80px;--y:-150px"></span>
+        <span style="--x:-30px;--y:-170px"></span><span style="--x:30px;--y:-165px"></span>
+        <span style="--x:85px;--y:-145px"></span><span style="--x:125px;--y:-105px"></span>
+        <span style="--x:-150px;--y:-40px"></span><span style="--x:150px;--y:-45px"></span>
+        <span style="--x:-100px;--y:20px"></span><span style="--x:100px;--y:15px"></span>
+        <span style="--x:-55px;--y:-90px"></span><span style="--x:60px;--y:-95px"></span>
+      </span>
+    </label>
+    <p class="tip">Klik kue untuk meniup lilin</p>
+
+    <div class="msg" role="status">
+      <h3>Semoga sehat, bahagia, dan selalu dilimpahi berkat, Pak.</h3>
+      <p>Terima kasih atas ilmu, waktu, dan kesabaran Bapak selama membimbing kami. Semoga di usia yang baru ini, setiap langkah Bapak dimudahkan, karier makin bersinar, dan keluarga selalu diberkati.</p>
+      <p class="sign">Hormat kami,<br>Alex Coland Pardede</p>
+      <label class="again" for="blow">Nyalakan lilin lagi</label>
+    </div>
+  </section>
+</main>
+
+<div class="confetti intro" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span><span style="--i:11"></span><span style="--i:12"></span><span style="--i:13"></span><span style="--i:14"></span><span style="--i:15"></span><span style="--i:16"></span><span style="--i:17"></span><span style="--i:18"></span><span style="--i:19"></span><span style="--i:20"></span><span style="--i:21"></span><span style="--i:22"></span><span style="--i:23"></span><span style="--i:24"></span><span style="--i:25"></span><span style="--i:26"></span><span style="--i:27"></span></div>
+
+<div class="confetti" aria-hidden="true">
+  <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span>
+  <span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span>
+  <span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span><span style="--i:11"></span>
+  <span style="--i:12"></span><span style="--i:13"></span><span style="--i:14"></span><span style="--i:15"></span>
+  <span style="--i:16"></span><span style="--i:17"></span><span style="--i:18"></span><span style="--i:19"></span>
+  <span style="--i:20"></span><span style="--i:21"></span><span style="--i:22"></span><span style="--i:23"></span>
+  <span style="--i:24"></span><span style="--i:25"></span><span style="--i:26"></span><span style="--i:27"></span>
+</div>
+
+</body>
+</html>
